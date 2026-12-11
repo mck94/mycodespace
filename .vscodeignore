@@ -1,0 +1,9 @@
+**
+!package.json
+!package.nls*.json
+!README.md
+!LICENSE
+!dist/extension.cjs
+!schemas/**
+!l10n/**
+!resources/**

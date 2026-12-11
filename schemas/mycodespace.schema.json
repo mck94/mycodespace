@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MyCodeSpace manifest",
+  "type": "object",
+  "required": ["version", "name"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1, "description": "Version of the manifest format." },
+    "name": { "type": "string", "minLength": 1, "description": "Name shown for the environment." },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Where project contexts are kept.",
+      "properties": {
+        "location": { "enum": ["manifest", "project"], "default": "manifest" },
+        "path": { "$ref": "#/definitions/path", "default": "contexts" }
+      }
+    },
+    "docs": {
+      "type": "array",
+      "description": "Documentation about the whole environment.",
+      "items": {
+        "type": "object",
+        "required": ["repo"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "repo": { "$ref": "#/definitions/repo" },
+          "path": { "$ref": "#/definitions/path", "default": "." }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "repo"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Unique and stable. Also the name of the project's folder."
+          },
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "repo": { "$ref": "#/definitions/repo" },
+          "branch": { "type": "string", "minLength": 1, "description": "Defaults to the remote's default branch." },
+          "required": { "type": "boolean", "default": false, "description": "Ask developers to clone it when they join." },
+          "type": { "type": "string", "minLength": 1, "description": "Kind of project, such as dotnet. Detected when missing." },
+          "solution": { "$ref": "#/definitions/path", "description": "Main .NET solution." },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "docs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "repo": { "$ref": "#/definitions/repo", "description": "Leave out for documentation inside the project." },
+                "path": { "$ref": "#/definitions/path", "default": "." }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "repo": { "type": "string", "minLength": 1, "description": "https or ssh URL, without credentials." },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/|[A-Za-z]:)(?!.*(^|/)\\.\\.(/|$))[^\\\\]*$",
+      "description": "Relative path with forward slashes, inside the repository."
+    }
+  }
+}

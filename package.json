@@ -1,0 +1,347 @@
+{
+  "name": "mycodespace",
+  "displayName": "MyCodeSpace",
+  "description": "%extension.description%",
+  "version": "0.1.0",
+  "publisher": "mck94",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mck94/mycodespace.git"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.cjs",
+  "l10n": "./l10n",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "%extension.untrusted%"
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "configuration": {
+      "title": "MyCodeSpace",
+      "properties": {
+        "mycodespace.rootFolder": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "%setting.rootFolder%"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "mycodespace",
+          "title": "MyCodeSpace",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "mycodespace": [
+        {
+          "id": "mycodespace.projects",
+          "name": "%view.projects%",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "mycodespace.projects",
+        "contents": "%welcome.empty%",
+        "when": "!mycodespace.hasEnvironments"
+      },
+      {
+        "view": "mycodespace.projects",
+        "contents": "%welcome.choose%",
+        "when": "mycodespace.hasEnvironments && !mycodespace.active"
+      },
+      {
+        "view": "mycodespace.projects",
+        "contents": "%welcome.noProjects%",
+        "when": "mycodespace.active && mycodespace.ready"
+      }
+    ],
+    "commands": [
+      {
+        "command": "mycodespace.addEnvironment",
+        "category": "MyCodeSpace",
+        "title": "%command.addEnvironment%",
+        "icon": "$(add)"
+      },
+      {
+        "command": "mycodespace.switchEnvironment",
+        "category": "MyCodeSpace",
+        "title": "%command.switchEnvironment%"
+      },
+      {
+        "command": "mycodespace.forgetEnvironment",
+        "category": "MyCodeSpace",
+        "title": "%command.forgetEnvironment%"
+      },
+      {
+        "command": "mycodespace.updateManifest",
+        "category": "MyCodeSpace",
+        "title": "%command.updateManifest%"
+      },
+      {
+        "command": "mycodespace.openManifest",
+        "category": "MyCodeSpace",
+        "title": "%command.openManifest%"
+      },
+      {
+        "command": "mycodespace.refresh",
+        "category": "MyCodeSpace",
+        "title": "%command.refresh%",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "mycodespace.filter",
+        "category": "MyCodeSpace",
+        "title": "%command.filter%",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "mycodespace.clearFilter",
+        "category": "MyCodeSpace",
+        "title": "%command.clearFilter%",
+        "icon": "$(filter-filled)"
+      },
+      {
+        "command": "mycodespace.cloneRequired",
+        "category": "MyCodeSpace",
+        "title": "%command.cloneRequired%"
+      },
+      {
+        "command": "mycodespace.chooseOpenProjects",
+        "category": "MyCodeSpace",
+        "title": "%command.chooseOpenProjects%",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "mycodespace.cloneProject",
+        "category": "MyCodeSpace",
+        "title": "%command.cloneProject%",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "mycodespace.linkProject",
+        "category": "MyCodeSpace",
+        "title": "%command.linkProject%"
+      },
+      {
+        "command": "mycodespace.unlinkProject",
+        "category": "MyCodeSpace",
+        "title": "%command.unlinkProject%"
+      },
+      {
+        "command": "mycodespace.openProject",
+        "category": "MyCodeSpace",
+        "title": "%command.openProject%",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "mycodespace.closeProject",
+        "category": "MyCodeSpace",
+        "title": "%command.closeProject%",
+        "icon": "$(close)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "mycodespace.cloneProject",
+          "when": "false"
+        },
+        {
+          "command": "mycodespace.linkProject",
+          "when": "false"
+        },
+        {
+          "command": "mycodespace.unlinkProject",
+          "when": "false"
+        },
+        {
+          "command": "mycodespace.openProject",
+          "when": "false"
+        },
+        {
+          "command": "mycodespace.closeProject",
+          "when": "false"
+        },
+        {
+          "command": "mycodespace.switchEnvironment",
+          "when": "mycodespace.hasEnvironments"
+        },
+        {
+          "command": "mycodespace.forgetEnvironment",
+          "when": "mycodespace.hasEnvironments"
+        },
+        {
+          "command": "mycodespace.updateManifest",
+          "when": "mycodespace.active"
+        },
+        {
+          "command": "mycodespace.openManifest",
+          "when": "mycodespace.active"
+        },
+        {
+          "command": "mycodespace.refresh",
+          "when": "mycodespace.active"
+        },
+        {
+          "command": "mycodespace.filter",
+          "when": "mycodespace.active"
+        },
+        {
+          "command": "mycodespace.clearFilter",
+          "when": "mycodespace.filtered"
+        },
+        {
+          "command": "mycodespace.cloneRequired",
+          "when": "mycodespace.active"
+        },
+        {
+          "command": "mycodespace.chooseOpenProjects",
+          "when": "mycodespace.active"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "mycodespace.chooseOpenProjects",
+          "when": "view == mycodespace.projects && mycodespace.active",
+          "group": "navigation@1"
+        },
+        {
+          "command": "mycodespace.filter",
+          "when": "view == mycodespace.projects && mycodespace.active && !mycodespace.filtered",
+          "group": "navigation@2"
+        },
+        {
+          "command": "mycodespace.clearFilter",
+          "when": "view == mycodespace.projects && mycodespace.filtered",
+          "group": "navigation@2"
+        },
+        {
+          "command": "mycodespace.refresh",
+          "when": "view == mycodespace.projects && mycodespace.active",
+          "group": "navigation@3"
+        },
+        {
+          "command": "mycodespace.cloneRequired",
+          "when": "view == mycodespace.projects && mycodespace.active",
+          "group": "1_projects"
+        },
+        {
+          "command": "mycodespace.updateManifest",
+          "when": "view == mycodespace.projects && mycodespace.active",
+          "group": "2_manifest@1"
+        },
+        {
+          "command": "mycodespace.openManifest",
+          "when": "view == mycodespace.projects && mycodespace.active",
+          "group": "2_manifest@2"
+        },
+        {
+          "command": "mycodespace.addEnvironment",
+          "when": "view == mycodespace.projects && mycodespace.hasEnvironments",
+          "group": "3_environment@1"
+        },
+        {
+          "command": "mycodespace.switchEnvironment",
+          "when": "view == mycodespace.projects && mycodespace.hasEnvironments",
+          "group": "3_environment@2"
+        },
+        {
+          "command": "mycodespace.forgetEnvironment",
+          "when": "view == mycodespace.projects && mycodespace.hasEnvironments",
+          "group": "3_environment@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "mycodespace.cloneProject",
+          "when": "view == mycodespace.projects && viewItem == project.missing",
+          "group": "inline"
+        },
+        {
+          "command": "mycodespace.cloneProject",
+          "when": "view == mycodespace.projects && viewItem == project.missing",
+          "group": "1_project@1"
+        },
+        {
+          "command": "mycodespace.openProject",
+          "when": "view == mycodespace.projects && viewItem =~ /^project\\.cloned/",
+          "group": "inline"
+        },
+        {
+          "command": "mycodespace.openProject",
+          "when": "view == mycodespace.projects && viewItem =~ /^project\\.cloned/",
+          "group": "1_project@1"
+        },
+        {
+          "command": "mycodespace.closeProject",
+          "when": "view == mycodespace.projects && viewItem =~ /^project\\.open/",
+          "group": "inline"
+        },
+        {
+          "command": "mycodespace.closeProject",
+          "when": "view == mycodespace.projects && viewItem =~ /^project\\.open/",
+          "group": "1_project@1"
+        },
+        {
+          "command": "mycodespace.linkProject",
+          "when": "view == mycodespace.projects && viewItem =~ /^project\\.(missing|error)/",
+          "group": "2_link@1"
+        },
+        {
+          "command": "mycodespace.unlinkProject",
+          "when": "view == mycodespace.projects && viewItem =~ /^project\\.(cloned|error)\\.linked$/",
+          "group": "2_link@2"
+        }
+      ]
+    },
+    "yamlValidation": [
+      {
+        "fileMatch": "mycodespace.yaml",
+        "url": "./schemas/mycodespace.schema.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "check": "tsc",
+    "test": "node --test \"test/unit/*.test.ts\"",
+    "test:integration": "node esbuild.mjs --tests && node test/integration/run.ts",
+    "package": "npm run check && npm test && npm run build && vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "^1.100.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
